@@ -136,6 +136,11 @@
     pj: none,
     cc: none,
     marges: (1cm, 1cm),
+    hauteur-entete: 75mm,
+    ecart-adresse-objet: 1em,
+    ecart-objet: 1.8em,
+    hauteur-signature: 3cm,
+    ecart-salutation: 1em,
     marque-pliage: false,
     enveloppe: none,
     affranchissement: none,
@@ -323,7 +328,7 @@
     // (although there will be no compatibility with windowed enveloppe with
     // such a small format).
     //
-    block(width: 100%, height: 75mm, spacing: 0pt,
+    block(width: 100%, height: hauteur-entete, spacing: 0pt,
         grid(
             columns: (46.875%, 1fr, auto, 1fr),
             rows: (20mm, 1fr, auto, 1fr, 20mm),
@@ -371,7 +376,7 @@
             line(length: 1cm, stroke: .1pt))
     }
 
-    v(1em)
+    v(ecart-adresse-objet)
 
     pad(left: marges.at(0), right: marges.at(1), {
 
@@ -401,7 +406,7 @@
 
     if objet != none [
         *Objet : #objet*
-        #v(1.8em)
+        #v(ecart-objet)
     ]
 
     set par(justify: true)
@@ -417,20 +422,20 @@
         breakable: false,
         {
             if salutation != none {
-                v(1em)
+                v(ecart-salutation)
                 salutation
             }
 
-            let hauteur-signature = 3cm
-            if expediteur.image-signature != none {
-                hauteur-signature = auto
+            let h-signature = hauteur-signature
+            if expediteur.image-signature != none and hauteur-signature == 3cm {
+                h-signature = auto
             }
 
             if type(expediteur.signature) == array {
                 let n = expediteur.signature.len()
                 grid(
                     columns: expediteur.signature.map(_ => 1fr),
-                    rows: (hauteur-signature, auto),
+                    rows: (h-signature, auto),
                     grid.cell(colspan: n, []),
                     ..expediteur.signature.map(
                         signature => grid.cell[
@@ -442,7 +447,7 @@
             } else {
                 grid(
                     columns: (1fr, 1fr),
-                    rows: (hauteur-signature, auto),
+                    rows: (h-signature, auto),
                     grid.cell(rowspan: 2, []),
                     grid.cell[
                         #set align(center + horizon)
