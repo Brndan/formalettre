@@ -136,11 +136,7 @@
     pj: none,
     cc: none,
     marges: (1cm, 1cm),
-    hauteur-entete: 75mm,
-    ecart-adresse-objet: 1em,
-    ecart-objet: 1.8em,
-    hauteur-signature: 3cm,
-    ecart-salutation: 1em,
+    espacements: (:),
     marque-pliage: false,
     enveloppe: none,
     affranchissement: none,
@@ -238,6 +234,20 @@
         #bloc-adresse(destinataire, capitalisation: capitalisation)
     ]
 
+    // Réglages des espacements avec valeurs par défaut
+    let espacements-defaut = (
+        entete: 75mm,
+        adresse-objet: 1em,
+        objet: 1.8em,
+        appel: 1em,
+        salutation: 1em,
+        signature: 3cm,
+    )
+    if espacements == none {
+        espacements = (:)
+    }
+    let esp = espacements-defaut + if type(espacements) == dictionary { espacements } else { (:) }
+
     // La numérotation automatique correspond à une fonction de numérotation
     if numerotation == auto {
         numerotation = (i, last) => {
@@ -328,7 +338,7 @@
     // (although there will be no compatibility with windowed enveloppe with
     // such a small format).
     //
-    block(width: 100%, height: hauteur-entete, spacing: 0pt,
+    block(width: 100%, height: esp.entete, spacing: 0pt,
         grid(
             columns: (46.875%, 1fr, auto, 1fr),
             rows: (20mm, 1fr, auto, 1fr, 20mm),
@@ -376,7 +386,7 @@
             line(length: 1cm, stroke: .1pt))
     }
 
-    v(ecart-adresse-objet)
+    v(esp.adresse-objet)
 
     pad(left: marges.at(0), right: marges.at(1), {
 
@@ -406,14 +416,14 @@
 
     if objet != none [
         *Objet : #objet*
-        #v(ecart-objet)
+        #v(esp.objet)
     ]
 
     set par(justify: true)
 
     if appel != none {
         appel
-        v(1em)
+        v(esp.appel)
     }
 
     doc
@@ -422,12 +432,12 @@
         breakable: false,
         {
             if salutation != none {
-                v(ecart-salutation)
+                v(esp.salutation)
                 salutation
             }
 
-            let h-signature = hauteur-signature
-            if expediteur.image-signature != none and hauteur-signature == 3cm {
+            let h-signature = esp.signature
+            if expediteur.image-signature != none and esp.signature == 3cm {
                 h-signature = auto
             }
 

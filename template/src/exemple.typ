@@ -60,6 +60,15 @@ ps: [Au fait, notez bien notre prochain rendez-vous !],
 marges: (1.5cm, 1cm),   // pour ajouter des marges supplémentaires à gauche
                         // et à droite du corps de la lettre
                         //
+// Décommenter les lignes suivantes pour personnaliser les espacements :
+// espacements: (
+//   entete: 60mm,        // hauteur de la grille d'adresses (75mm par défaut)
+//   adresse-objet: 1em,  // espacement avant l'objet (1em par défaut)
+//   objet: 1.8em,        // espacement après l'objet (1.8em par défaut)
+//   appel: 1em,          // espacement après la formule d'appel (1em par défaut)
+//   salutation: 1em,     // espacement avant la salutation (1em par défaut)
+//   signature: 1.5cm,    // hauteur réservée pour la signature (3cm par défaut)
+// ),
 marque-pliage: false,   // indiquez true pour imprimer une marque de pliage
                         //
 enveloppe: none,        // indiquez un format d'enveloppe, par exemple
