@@ -136,6 +136,7 @@
     pj: none,
     cc: none,
     marges: (1cm, 1cm),
+    espacements: (:),
     marque-pliage: false,
     enveloppe: none,
     affranchissement: none,
@@ -233,6 +234,20 @@
         #bloc-adresse(destinataire, capitalisation: capitalisation)
     ]
 
+    // Réglages des espacements avec valeurs par défaut
+    let espacements-defaut = (
+        entete: 75mm,
+        adresse-objet: 1em,
+        objet: 1.8em,
+        appel: 1em,
+        salutation: 1em,
+        signature: 3cm,
+    )
+    if espacements == none {
+        espacements = (:)
+    }
+    let esp = espacements-defaut + if type(espacements) == dictionary { espacements } else { (:) }
+
     // La numérotation automatique correspond à une fonction de numérotation
     if numerotation == auto {
         numerotation = (i, last) => {
@@ -323,7 +338,7 @@
     // (although there will be no compatibility with windowed enveloppe with
     // such a small format).
     //
-    block(width: 100%, height: 75mm, spacing: 0pt,
+    block(width: 100%, height: esp.entete, spacing: 0pt,
         grid(
             columns: (46.875%, 1fr, auto, 1fr),
             rows: (20mm, 1fr, auto, 1fr, 20mm),
@@ -371,7 +386,7 @@
             line(length: 1cm, stroke: .1pt))
     }
 
-    v(1em)
+    v(esp.adresse-objet)
 
     pad(left: marges.at(0), right: marges.at(1), {
 
@@ -401,14 +416,14 @@
 
     if objet != none [
         *Objet : #objet*
-        #v(1.8em)
+        #v(esp.objet)
     ]
 
     set par(justify: true)
 
     if appel != none {
         appel
-        v(1em)
+        v(esp.appel)
     }
 
     doc
@@ -417,20 +432,20 @@
         breakable: false,
         {
             if salutation != none {
-                v(1em)
+                v(esp.salutation)
                 salutation
             }
 
-            let hauteur-signature = 3cm
-            if expediteur.image-signature != none {
-                hauteur-signature = auto
+            let h-signature = esp.signature
+            if expediteur.image-signature != none and esp.signature == 3cm {
+                h-signature = auto
             }
 
             if type(expediteur.signature) == array {
                 let n = expediteur.signature.len()
                 grid(
                     columns: expediteur.signature.map(_ => 1fr),
-                    rows: (hauteur-signature, auto),
+                    rows: (h-signature, auto),
                     grid.cell(colspan: n, []),
                     ..expediteur.signature.map(
                         signature => grid.cell[
@@ -442,7 +457,7 @@
             } else {
                 grid(
                     columns: (1fr, 1fr),
-                    rows: (hauteur-signature, auto),
+                    rows: (h-signature, auto),
                     grid.cell(rowspan: 2, []),
                     grid.cell[
                         #set align(center + horizon)
